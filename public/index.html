@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>Student Portal</h1>
+
+  <button class="btn" onclick="location.href='register.html'">Register</button>
+  <button class="btn" onclick="location.href='login.html'">Login</button>
+  <button class="btn" onclick="location.href='admin-login.html'" style="background:#ef4444;">Admin Login</button>
+
+  <div class="card">
+    <h3>Registered Students</h3>
+    <div id="students">Loading...</div>
+  </div>
+
+  <div class="card">
+    <h3>Your Profile</h3>
+    <div id="profile">Not logged in</div>
+    <button id="logoutBtn" style="display:none;background:#f97316;">Logout</button>
+  </div>
+
+  <div class="footer">© 2025 Student Portal — Designed by Swati</div>
+</div>
+
+<script>
+async function loadStudents() {
+  let res = await fetch('/api/students');
+  let data = await res.json();
+
+  document.getElementById("students").innerHTML = data.length
+    ? data.map(s => `<p><b>${s.name}</b> — ${s.email}</p>`).join('')
+    : "No students found";
+}
+
+async function loadProfile() {
+  let res = await fetch('/api/profile');
+  if (res.ok) {
+    let user = await res.json();
+    document.getElementById("profile").innerHTML =
+      `<b>${user.name}</b><br>${user.email}`;
+    document.getElementById("logoutBtn").style.display = "block";
+  }
+}
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await fetch('/api/logout', { method: "POST" });
+  location.reload();
+};
+
+loadStudents();
+loadProfile();
+</script>
+
+</body>
+</html>
+

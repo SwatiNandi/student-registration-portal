@@ -1,0 +1,98 @@
+/* ----------- GLOBAL STYLES (NUDE THEME) ----------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+
+  /* Nude Elegant Gradient */
+  background: linear-gradient(135deg, #f4e9d8, #d6c2b5, #b89f8f);
+  
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #4b3b34; /* soft brown for text */
+  animation: fadeIn 1s ease;
+}
+
+/* Glass effect container */
+.container {
+  max-width: 480px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 30px;
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.9s ease;
+}
+
+/* Headings */
+h1, h2, h3 {
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #4b3b34;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0 22px;
+  border: 1px solid #b89f8f;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #fffdf9;
+}
+
+/* Buttons */
+button,
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 12px;
+  font-size: 16px;
+
+  /* Nude primary button */
+  background: #b89982;
+  color: white;
+
+  transition: 0.3s ease;
+}
+
+button:hover,
+.btn:hover {
+  background: #8c6e63;
+  transform: translateY(-2px);
+}
+
+/* Card boxes */
+.card {
+  background: rgba(255, 255, 255, 0.65);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 1.2s ease;
+  border: 1px solid #e9d5c4;
+}
+
+/* Links */
+a {
+  color: #6d564b;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+/* Footer */
+.footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.85;
+  color: #4b3b34;
+}

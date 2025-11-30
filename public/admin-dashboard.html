@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>Admin Dashboard</h1>
+
+  <div class="card">
+    <h3>All Students</h3>
+    <div id="students">Loading...</div>
+  </div>
+
+  <button style="background:#ef4444;" onclick="adminLogout()">Logout</button>
+</div>
+
+<script>
+async function loadStudents() {
+  let res = await fetch("/admin/students");
+  let data = await res.json();
+
+  document.getElementById("students").innerHTML = data
+    .map(s => `
+      <p>
+        <b>${s.name}</b> — ${s.email}
+        <button style="background:#dc2626;margin-top:8px"
+        onclick="deleteStudent('${s._id}')">Delete</button>
+      </p>
+    `).join('<hr>');
+}
+
+async function deleteStudent(id) {
+  await fetch("/admin/delete/" + id, { method: "DELETE" });
+  loadStudents();
+}
+
+async function adminLogout() {
+  await fetch("/admin/logout", { method: "POST" });
+  location.href = "admin-login.html";
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

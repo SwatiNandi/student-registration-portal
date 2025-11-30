@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="animations.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>Create Account</h1>
+
+  <form id="registerForm">
+    <input type="text" id="name" placeholder="Full Name" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="password" id="password" placeholder="Password" required />
+    <input type="text" id="courses" placeholder="Courses (comma separated)" />
+
+    <button type="submit">Register</button>
+  </form>
+
+  <p><a href="index.html">← Back</a></p>
+
+  <div id="msg"></div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const nameValue = document.getElementById("name").value.trim();
+  const emailValue = document.getElementById("email").value.trim();
+  const passwordValue = document.getElementById("password").value.trim();
+  const coursesValue = document.getElementById("courses").value.trim();
+
+  const user = {
+    name: nameValue,
+    email: emailValue,
+    password: passwordValue,
+    courses: coursesValue
+  };
+
+  const res = await fetch("/api/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user)
+  });
+
+  const data = await res.json();
+  document.getElementById("msg").innerText = data.message;
+
+  if (res.ok) {
+    document.getElementById("msg").style.color = "lightgreen";
+    setTimeout(() => {
+      location.href = "index.html";
+    }, 800);
+  } else {
+    document.getElementById("msg").style.color = "red";
+  }
+});
+</script>
+
+
+</body>
+</html>
